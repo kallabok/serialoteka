@@ -449,8 +449,10 @@ summary:focus-visible {
 }
 
 .chip {
+  max-width: 100%;
   font-weight: 500;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .badge-want {
@@ -629,6 +631,7 @@ summary:focus-visible {
 
 .facts dd {
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .show-links {
@@ -1005,6 +1008,7 @@ label.episode-label {
   gap: 6px 12px;
   font-size: 14px;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Узкие экраны ---------- */
