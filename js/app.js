@@ -1,10 +1,14 @@
 // Запуск приложения и маршрутизация по хэшу адреса:
 // #/search, #/list, #/schedule, #/show/123. Кнопки «назад» и обновление страницы работают,
 // потому что раздел всегда определяется по адресу.
+import { initState, getLoadWarning, setSaveErrorHandler } from './state.js';
 import { el, createLink, createEmptyState } from './ui/common.js';
+import { createSearchPage } from './ui/search.js';
 
 const view = document.getElementById('view');
 const navLinks = document.querySelectorAll('.nav-link');
+const warningBox = document.getElementById('warning');
+const warningText = document.getElementById('warning-text');
 
 const TITLES = {
   search: 'Поиск сериалов',
@@ -13,6 +17,19 @@ const TITLES = {
   show: 'Сериал',
   notFound: 'Страница не найдена'
 };
+
+// ---------- Предупреждения о хранилище ----------
+
+function showWarning(text) {
+  warningText.textContent = text;
+  warningBox.hidden = false;
+}
+
+document.getElementById('warning-close').addEventListener('click', () => {
+  warningBox.hidden = true;
+});
+
+// ---------- Маршруты ----------
 
 // Адрес -> маршрут. Номер сериала берём только из цифр, чтобы в запрос не попало ничего лишнего
 function parseRoute(hash) {
@@ -62,6 +79,9 @@ function createPlaceholderPage(title) {
 }
 
 function createPage(route) {
+  if (route.name === 'search') {
+    return createSearchPage();
+  }
   if (route.name === 'notFound') {
     return createNotFoundPage();
   }
@@ -79,6 +99,14 @@ function renderRoute() {
   highlightNav(route.name);
   view.replaceChildren(createPage(route));
   window.scrollTo(0, 0);
+}
+
+// ---------- Запуск ----------
+
+initState();
+setSaveErrorHandler(showWarning);
+if (getLoadWarning() !== '') {
+  showWarning(getLoadWarning());
 }
 
 window.addEventListener('hashchange', renderRoute);

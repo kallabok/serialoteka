@@ -1,6 +1,7 @@
 // Общие элементы интерфейса: создание узлов, состояния (загрузка, пусто, ошибка), постер, ссылки.
 // Весь текст выводится через textContent, поэтому теги в данных не разбираются как HTML.
 import { isSafeUrl } from '../utils.js';
+import { getEntry, STATUS_LABELS } from '../state.js';
 
 // Создаёт элемент с классом и текстом
 export function el(tag, className = '', text = '') {
@@ -97,4 +98,15 @@ export function createGenreChips(genres) {
   const box = el('div', 'chips');
   genres.forEach((genre) => box.append(el('span', 'chip', genre)));
   return box;
+}
+
+// Метка статуса записи списка, например «Смотрю». prefix добавляется перед подписью
+export function createStatusBadge(status, prefix = '') {
+  return el('span', `badge badge-${status}`, prefix + STATUS_LABELS[status]);
+}
+
+// Метка «В списке: Смотрю» для сериала, который уже добавлен. Если его в списке нет, возвращается null
+export function createListBadge(showId) {
+  const entry = getEntry(showId);
+  return entry ? createStatusBadge(entry.status, 'В списке: ') : null;
 }
