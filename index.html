@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сериалотека</title>
+  <meta name="description" content="Трекер сериалов: поиск по базе TVMaze, личный список с оценками и прогрессом, эфир на сегодня">
+  <meta name="color-scheme" content="light dark">
+  <!-- значок в виде данных: браузер не запрашивает favicon.ico, и в консоли нет ошибки 404 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4234a'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+
+  <!-- тема выставляется до отрисовки страницы, чтобы при загрузке не было вспышки светлой темы -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('serialoteka.theme');
+      var useDark = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = useDark ? 'dark' : 'light';
+    } catch (error) {
+      // хранилище недоступно: остаётся тема по умолчанию
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ES-модули: app.js сам подключает остальные файлы через import -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/search">Сериалотека</a>
+
+      <nav class="nav" aria-label="Разделы">
+        <a class="nav-link" href="#/search" data-route="search">Поиск</a>
+        <a class="nav-link" href="#/list" data-route="list">Мой список</a>
+        <a class="nav-link" href="#/schedule" data-route="schedule">Эфир</a>
+      </nav>
+
+      <!-- состояние кнопки (нажата или нет) выставляет theme.js -->
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Тёмная тема</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Предупреждения о хранилище: повреждённые данные и ошибка записи -->
+    <div class="warning" id="warning" role="alert" hidden>
+      <p class="warning-text" id="warning-text"></p>
+      <button type="button" class="btn btn-small" id="warning-close">Закрыть</button>
+    </div>
+
+    <!-- сюда router из app.js выводит текущий раздел -->
+    <main class="view" id="view">
+      <noscript><p class="state">Для работы приложения нужен включённый JavaScript.</p></noscript>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      Данные о сериалах предоставлены сервисом
+      <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVMaze</a>
+      по лицензии
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+    </p>
+    <p>Учебный проект по дисциплине «Клиентские скрипты», НИТУ МИСИС.</p>
+  </footer>
+</body>
+</html>
