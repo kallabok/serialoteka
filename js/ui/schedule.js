@@ -1,6 +1,5 @@
 // Раздел «Эфир»: эпизоды, которые выходят сегодня в выбранной стране. Название сериала ведёт в его карточку.
 import { getSchedule } from '../api.js';
-import { pluralize } from '../utils.js';
 import {
   el, createLink, createPoster, createListBadge, createLoadingState, createEmptyState, createErrorState
 } from './common.js';

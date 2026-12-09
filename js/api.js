@@ -13,7 +13,7 @@ const MESSAGES = {
 };
 
 // Ошибка запроса. status = 0, если ответа от сервера не было совсем
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(message, status = 0) {
     super(message);
     this.name = 'ApiError';

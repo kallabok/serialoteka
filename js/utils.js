@@ -21,6 +21,7 @@ export function htmlToText(html) {
     return '';
   }
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script, style').forEach((node) => node.remove()); // их текст в описании не нужен
 
   // после абзацев и переносов ставим перевод строки, иначе соседние абзацы слипнутся
   doc.body.querySelectorAll('br').forEach((node) => node.after('\n'));
@@ -29,7 +30,7 @@ export function htmlToText(html) {
   return doc.body.textContent.replace(/\n{3,}/g, '\n\n').trim();
 }
 
-// Ссылка из API подходит, только если это http или https (javascript: и data: отбрасываются)
+// Ссылка из API подходит, только если это http или https: адреса со скриптами и данными отбрасываются
 export function isSafeUrl(value) {
   if (typeof value !== 'string') {
     return false;

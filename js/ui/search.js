@@ -131,7 +131,12 @@ export function createSearchPage() {
     }
   }
 
-  const searchWithDelay = debounce(() => search(input.value), SEARCH_DELAY);
+  // отложенный вызов мог сработать уже после ухода со страницы: тогда запрос не нужен
+  const searchWithDelay = debounce(() => {
+    if (page.isConnected) {
+      search(input.value);
+    }
+  }, SEARCH_DELAY);
 
   // при каждом вводе запрос откладывается; слишком короткий текст ничего не запускает и отменяет идущий поиск
   input.addEventListener('input', () => {
