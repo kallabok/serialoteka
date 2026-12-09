@@ -4,6 +4,7 @@
 import { initState, getLoadWarning, setSaveErrorHandler } from './state.js';
 import { el, createLink, createEmptyState } from './ui/common.js';
 import { createSearchPage } from './ui/search.js';
+import { createShowPage } from './ui/show.js';
 
 const view = document.getElementById('view');
 const navLinks = document.querySelectorAll('.nav-link');
@@ -81,6 +82,9 @@ function createPlaceholderPage(title) {
 function createPage(route) {
   if (route.name === 'search') {
     return createSearchPage();
+  }
+  if (route.name === 'show') {
+    return createShowPage(route.id);
   }
   if (route.name === 'notFound') {
     return createNotFoundPage();
