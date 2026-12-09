@@ -493,7 +493,21 @@ summary:focus-visible {
   font-size: 14px;
   text-align: center;
   color: var(--muted);
+  text-decoration: none;
   border: 1px dashed var(--border);
+}
+
+/* миниатюры в списках: ссылка без подчёркивания, заглушка с мелким текстом */
+.entry-poster,
+.schedule-poster {
+  display: block;
+  text-decoration: none;
+}
+
+.entry-poster .poster-empty,
+.schedule-poster .poster-empty {
+  padding: 4px;
+  font-size: 11px;
 }
 
 /* ---------- Поиск ---------- */
@@ -927,6 +941,72 @@ label.episode-label {
   gap: 8px;
 }
 
+/* ---------- Эфир ---------- */
+
+.schedule-country {
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.schedule-list {
+  display: grid;
+  gap: 10px;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 64px 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.schedule-time {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.schedule-body {
+  display: grid;
+  gap: 4px;
+}
+
+.schedule-title {
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.schedule-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.schedule-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.schedule-episode {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.schedule-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* ---------- Узкие экраны ---------- */
 
 @media (max-width: 640px) {
@@ -987,6 +1067,16 @@ label.episode-label {
   .entry-title {
     font-size: 17px;
   }
+
+  .schedule-row {
+    grid-template-columns: 52px 44px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .schedule-time {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -994,7 +1084,8 @@ label.episode-label {
     animation-duration: 3s;
   }
 
-  .show-card-link {
+  .show-card-link,
+  .season-summary::before {
     transition: none;
   }
 

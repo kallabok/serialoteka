@@ -6,6 +6,9 @@ import { el, createLink, createEmptyState } from './ui/common.js';
 import { createSearchPage } from './ui/search.js';
 import { createShowPage } from './ui/show.js';
 import { createListPage } from './ui/list.js';
+import { createSchedulePage } from './ui/schedule.js';
+import { initTheme } from './ui/theme.js';
+import { WARNING_WRITE_FAILED } from './storage.js';
 
 const view = document.getElementById('view');
 const navLinks = document.querySelectorAll('.nav-link');
@@ -73,28 +76,14 @@ function createNotFoundPage() {
   return page;
 }
 
-// Пока разделы не готовы, вместо них показывается заглушка
-function createPlaceholderPage(title) {
-  const page = el('section', 'page');
-  page.append(el('h1', 'page-title', title), el('p', 'page-lead', 'Раздел в разработке.'));
-  return page;
-}
-
-function createPage(route) {
-  if (route.name === 'search') {
-    return createSearchPage();
-  }
-  if (route.name === 'show') {
-    return createShowPage(route.id);
-  }
-  if (route.name === 'list') {
-    return createListPage();
-  }
-  if (route.name === 'notFound') {
-    return createNotFoundPage();
-  }
-  return createPlaceholderPage(TITLES[route.name]);
-}
+// Какой функцией создаётся страница каждого маршрута
+const pageCreators = {
+  search: () => createSearchPage(),
+  list: () => createListPage(),
+  schedule: () => createSchedulePage(),
+  show: (route) => createShowPage(route.id),
+  notFound: () => createNotFoundPage()
+};
 
 function renderRoute() {
   // пустой адрес заменяем на адрес поиска, не добавляя запись в историю
@@ -105,7 +94,7 @@ function renderRoute() {
   const route = parseRoute(location.hash);
   document.title = `${TITLES[route.name]} | Сериалотека`;
   highlightNav(route.name);
-  view.replaceChildren(createPage(route));
+  view.replaceChildren(pageCreators[route.name](route));
   window.scrollTo(0, 0);
 }
 
@@ -116,6 +105,7 @@ setSaveErrorHandler(showWarning);
 if (getLoadWarning() !== '') {
   showWarning(getLoadWarning());
 }
+initTheme(document.getElementById('theme-toggle'), () => showWarning(WARNING_WRITE_FAILED));
 
 window.addEventListener('hashchange', renderRoute);
 renderRoute();
