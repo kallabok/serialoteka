@@ -5,6 +5,7 @@ import { initState, getLoadWarning, setSaveErrorHandler } from './state.js';
 import { el, createLink, createEmptyState } from './ui/common.js';
 import { createSearchPage } from './ui/search.js';
 import { createShowPage } from './ui/show.js';
+import { createListPage } from './ui/list.js';
 
 const view = document.getElementById('view');
 const navLinks = document.querySelectorAll('.nav-link');
@@ -85,6 +86,9 @@ function createPage(route) {
   }
   if (route.name === 'show') {
     return createShowPage(route.id);
+  }
+  if (route.name === 'list') {
+    return createListPage();
   }
   if (route.name === 'notFound') {
     return createNotFoundPage();
