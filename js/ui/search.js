@@ -123,8 +123,8 @@ export function createSearchPage() {
       }
       renderResults(query, shows);
     } catch (error) {
-      // AbortError: запрос заменён новым, это не ошибка
-      if (error.name === 'AbortError' || !page.isConnected) {
+      // AbortError: запрос заменён новым, это не ошибка. Ошибку запроса по уже изменённому тексту тоже не показываем
+      if (error.name === 'AbortError' || !page.isConnected || input.value.trim() !== query) {
         return;
       }
       results.replaceChildren(createErrorState(error.message, () => search(query)));

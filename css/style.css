@@ -219,6 +219,11 @@ img {
   min-height: 55vh;
 }
 
+/* фокус в область раздела ставится только кодом (ссылка «Перейти к содержимому»), рамка не нужна */
+.view:focus {
+  outline: none;
+}
+
 .page-title {
   font-size: 28px;
   line-height: 1.2;

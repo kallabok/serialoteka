@@ -34,6 +34,12 @@ document.getElementById('warning-close').addEventListener('click', () => {
   warningBox.hidden = true;
 });
 
+// Ссылка «Перейти к содержимому»: хэш адреса менять нельзя (по нему определяется раздел), поэтому фокус ставится кодом
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  view.focus();
+});
+
 // ---------- Маршруты ----------
 
 // Адрес -> маршрут. Номер сериала берём только из цифр, чтобы в запрос не попало ничего лишнего
